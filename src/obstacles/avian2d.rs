@@ -166,5 +166,5 @@ pub fn on_sleeping_inserted(trigger: Trigger<OnInsert, Sleeping>, mut commands: 
 pub fn on_sleeping_removed(trigger: Trigger<OnRemove, Sleeping>, mut commands: Commands) {
     commands
         .entity(trigger.target())
-        .remove::<CachableObstacle>();
+        .try_remove::<CachableObstacle>();
 }
